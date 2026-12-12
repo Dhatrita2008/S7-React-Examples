@@ -1,44 +1,50 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import "./App.css";
 
 function App() {
-  
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTime(new Date());
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <>
-    
-    
-  <title>NETRA Robot Monitoring System</title>
-    <body>
- <header class="topbar">
-  <div class="brand">
-    <div class="brand-logo">N</div>
-    <div>
-      <h1>NETRA</h1>
-      <p>ROBOT MISSION CONTROL</p>
-    </div>
-  </div>
-  <nav>
-    <a href="#dashboard">Dashboard</a>
-    <a href="#fleet">Fleet</a>
-    <a href="#telemetry">Telemetry</a>
-    <a href="#alerts">Alerts</a>
-  </nav>
-   <div class="header-right">
-    <span class="online-dot"></span>
-    <span>SYSTEM ONLINE</span>
-    <strong id="clock">--:--:--</strong>
-  </div>
-  <button id="dispatch-open" type="button">
-    + Dispatch Mission</button>
-</header>
-</body>
+      <header className="topbar">
+        <div className="brand">
+          <div className="brand-logo">N</div>
+          <div>
+            <h1>NETRA</h1>
+            <p>ROBOT MISSION CONTROL</p>
+          </div>
+        </div>
 
+        <nav>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#fleet">Fleet</a>
+          <a href="#telemetry">Telemetry</a>
+          <a href="#alerts">Alerts</a>
+        </nav>
 
+        <div className="header-right">
+          <span className="online-dot"></span>
+          <span>SYSTEM ONLINE</span>
+          <strong>{time.toLocaleTimeString()}</strong>
+        </div>
 
-</>
-  )
+        <button id="dispatch-open" type="button">
+          + Dispatch Mission
+        </button>
+      </header>
+    </>
+  );
 }
 
-export default App
-// Updated on 11-12-2026
+export default App;
+
+// Updated on 12-12-2026
