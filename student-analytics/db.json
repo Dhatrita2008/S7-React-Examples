@@ -1,0 +1,39 @@
+{
+  "students": [
+    {
+      "id": 30452,
+      "name": "Dhatri",
+      "department": "CSE",
+      "semester": 1,
+      "marks": 95
+    },
+    {
+      "id":32491,
+      "name": "Samhitha",
+      "department": "CSE",
+      "semester": 2,
+      "marks": 90
+    },
+    {
+      "id": 31452,
+      "name": "Arjun",
+      "department": "ECE",
+      "semester": 1,
+      "marks":40
+    },
+    {
+      "id": 45421,
+      "name": "Radhs",
+      "department": "ECE",
+      "semester": 2,
+      "marks": 78
+    },
+    {
+      "id": 53300,
+      "name": "Kiran",
+      "department": "CSE",
+      "semester": 1,
+      "marks": 65
+    }
+  ]
+}
