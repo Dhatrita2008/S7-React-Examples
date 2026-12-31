@@ -1,2 +1,73 @@
-import { useState} from "react";
- 
+import { useState } from "react";
+import { initialUsers } from "../data/users";
+
+function Login({ onLogin }) {
+  const [users] = useState(initialUsers);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleLogin = (event) => {
+    event.preventDefault();
+
+    const validUser = users.find(
+      (item) =>
+        item.username === username &&
+        item.password === password
+    );
+
+    if (validUser) {
+      onLogin({
+        username: validUser.username,
+        role: validUser.role,
+      });
+    } else {
+      setError("Invalid username or password");
+    }
+  };
+
+  return (
+    <div className="login-container">
+      <form className="login-form" onSubmit={handleLogin}>
+        <h2>NETRA Login</h2>
+        <p>Rover</p>
+
+        <div className="form-group">
+          <label>Username:</label>
+          <input
+            type="text"
+            value={username}
+            onChange={(event) =>
+              setUsername(event.target.value)
+            }
+            placeholder="Enter your username"
+            required
+          />
+        </div>
+
+        <div className="form-group">
+          <label>Password:</label>
+          <input
+            type="password"
+            value={password}
+            onChange={(event) =>
+              setPassword(event.target.value)
+            }
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        {error && (
+          <p className="login-error">{error}</p>
+        )}
+
+        <button type="submit" className="login-button">
+          Login
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default Login;
