@@ -1,14 +1,10 @@
-import { createRoot } from 'react-dom/client' 
-import {BrowserRouter, Routes, Route} from 'react-router-dom' 
-import './index.css' 
-import App from './App.jsx' 
-import Dispatch from'./components/Dispatch.jsx'
-createRoot(document.getElementById('root')).render( 
-<BrowserRouter> 
-<Routes> 
-<Route path='/' element={<App></App>}></Route> 
-<Route path='/ dispatch' element={<Dispatch></Dispatch>}></Route> 
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
 
-</Routes> 
-</BrowserRouter> 
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
 )
